@@ -1,19 +1,48 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1d1230">
-<title>رفيقة الإنجاز</title><link rel="manifest" href="manifest.json">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#b83f6c">
+<title>رَواحٌ</title><link rel="manifest" href="manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#1d1230;--card:#2b1c45;--gold:#e3bd74;--rose:#e79ab0;--ink:#f8f0e6;--dim:#b9a9cc}
+<script>document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script><style>
+:root{--bg:#fff3f6;--card:#fff;--gold:#b83f6c;--rose:#e890ae;--ink:#4a2235;--dim:#8a5a6e;--on:#fff;--line:#f3bfd0;--nav:#fff}
+:root[data-theme=dark]{--bg:#2b1420;--card:#43202f;--gold:#ffb3cb;--rose:#f4cdb8;--ink:#fff1f5;--dim:#d9b3c0;--on:#2b1420;--line:#7d4459;--nav:#200e18}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Tajawal,sans-serif;padding:env(safe-area-inset-top) 14px 90px}
 main{max-width:620px;margin:auto}h1,h2,.big{font-family:'Reem Kufi',sans-serif;color:var(--gold);margin:14px 0 8px}
 .card{background:var(--card);border-radius:20px 20px 6px 6px;border-top:2px solid var(--gold);padding:14px;margin:10px 0}
-button,input,select,textarea{font:inherit;border-radius:12px;border:1px solid #6b548f;background:transparent;color:var(--ink);padding:8px 12px}
-input,select,textarea{width:100%;margin:5px 0;background:var(--bg)}button.g{background:var(--gold);color:#24163a;border:0;font-weight:700}
+button,input,select,textarea{font:inherit;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 12px}
+input,select,textarea{width:100%;margin:5px 0;background:var(--bg)}button.g{background:var(--gold);color:var(--on);border:0;font-weight:700}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{flex:1}small{color:var(--dim)}.done{border-color:var(--rose);opacity:.75}
-nav{position:fixed;bottom:0;right:0;left:0;background:#150c25;display:flex;gap:4px;overflow-x:auto;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+nav{z-index:20;position:fixed;bottom:0;right:0;left:0;background:var(--nav);display:flex;gap:4px;overflow-x:auto;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
 nav button{border:0;white-space:nowrap;flex:1}nav .on{color:var(--gold);background:var(--card)}
 .big{font-size:56px;text-align:center}.juz{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 dialog{background:var(--card);color:var(--ink);border:1px solid var(--gold);border-radius:18px;width:min(92vw,420px)}
-#toast{position:fixed;top:12px;right:12px;left:12px;background:var(--rose);color:#24163a;padding:12px;border-radius:14px;font-weight:700;text-align:center;z-index:9}
-</style></head><body><main id="app">جارٍ التحميل…</main><nav id="nav"></nav><dialog id="dlg"></dialog><div id="toast" hidden></div>
+#toast{position:fixed;top:12px;right:12px;left:12px;background:var(--rose);color:var(--on);padding:12px;border-radius:14px;font-weight:700;text-align:center;z-index:9}
+:root{--bow:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2044%27%3E%3Cg%20fill%3D%27%23e06c95%27%3E%3Cpath%20d%3D%27M29%2018C18%202%203%203%204%2017s14%2014%2025%204zM35%2018C46%202%2061%203%2060%2017s-14%2014-25%204zM28%2023L17%2043l8-3%205%204%204-19zM36%2023l11%2020-8-3-5%204-4-19z%27/%3E%3Crect%20x%3D%2726%27%20y%3D%2714%27%20width%3D%2712%27%20height%3D%2712%27%20rx%3D%275%27/%3E%3C/g%3E%3C/svg%3E")}:root[data-theme=dark]{--bow:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2044%27%3E%3Cg%20fill%3D%27%23ffb3cb%27%3E%3Cpath%20d%3D%27M29%2018C18%202%203%203%204%2017s14%2014%2025%204zM35%2018C46%202%2061%203%2060%2017s-14%2014-25%204zM28%2023L17%2043l8-3%205%204%204-19zM36%2023l11%2020-8-3-5%204-4-19z%27/%3E%3Crect%20x%3D%2726%27%20y%3D%2714%27%20width%3D%2712%27%20height%3D%2712%27%20rx%3D%275%27/%3E%3C/g%3E%3C/svg%3E")}
+.card{position:relative;margin-top:24px;border:1.5px solid var(--line);border-radius:24px}
+.card::before{content:"";position:absolute;top:-17px;left:50%;width:44px;height:30px;transform:translateX(-50%);background:var(--bow) center/contain no-repeat;pointer-events:none}
+h1::before,h2::before{content:"";display:inline-block;width:34px;height:24px;margin-inline-start:8px;vertical-align:middle;background:var(--bow) center/contain no-repeat}
+button{border-radius:999px}body{background-image:radial-gradient(var(--line) 1.2px,transparent 1.6px);background-size:26px 26px}
+.month{padding:22px 10px 12px;box-shadow:0 10px 30px #0002;border-width:2px}.scroll{overflow-x:auto}
+.month table{border-collapse:separate;border-spacing:6px;text-align:center}.month th{font:700 18px 'Reem Kufi',sans-serif;color:var(--gold);min-width:52px}
+.month .side{position:sticky;inset-inline-start:0;z-index:1;background:var(--card);min-width:104px;padding:6px;border-inline-end:2px solid var(--rose);font-size:19px}
+.month .today{background:var(--gold);color:var(--on);border-radius:14px}.month td button{width:52px;height:52px;padding:0;font-size:24px;border-width:2px;border-radius:16px}
+.hero{position:relative;margin:0 -14px}.scene{width:100%;display:block;border-radius:0 0 34px 34px}.hello{text-align:center;padding:6px}.hello b{display:block;font:700 24px 'Reem Kufi',sans-serif;color:var(--gold)}
+.times{justify-content:center}.times button{padding:4px 14px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 10px}.grid .card{border-radius:24px;text-align:center;background:var(--card)}
+.ring{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--p)*1%),var(--line) 0)}.ring i{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--card);font-style:normal}
+nav .plus{flex:0 0 56px;height:56px;margin-top:-6px;background:var(--gold);color:var(--on);font-size:30px;padding:0}
+.boat{animation:sway 4s ease-in-out infinite alternate}.wave{animation:drift 5s linear infinite alternate}.palm{transform-origin:38px 126px;animation:palm 3s ease-in-out infinite alternate}.sun{animation:rise 1.5s ease-out}
+@keyframes sway{to{transform:translate(14px,3px)}}@keyframes drift{to{transform:translateX(18px)}}@keyframes palm{to{transform:rotate(4deg)}}@keyframes rise{from{transform:translateY(30px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.cup{display:inline-flex;align-items:flex-end;width:96px;height:130px;padding:0;margin:14px;overflow:hidden;border:4px solid var(--gold);border-top:0;border-radius:8px 8px 34px 34px}.cup span{width:100%;background:#63bde6;transition:height .6s;border-radius:40% 40% 0 0/10px}
+.count{width:130px;height:130px;border-radius:50%;font-size:26px;margin:10px}.bar{height:12px;background:var(--line);border-radius:9px;overflow:hidden}.bar span{display:block;height:100%;background:var(--gold)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal button{padding:6px 0}
+.month .side{min-width:54px}.month th.tag{font-size:14px;background:var(--line);color:var(--ink);padding:4px 8px;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%)}
+.month td button.hx{width:62px;height:32px;border:0;border-radius:0;font-size:18px;background:var(--rose);color:var(--ink);position:relative;isolation:isolate;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%)}
+.month td button.hx::before{content:"";position:absolute;inset:2px;background:var(--card);z-index:-1;clip-path:inherit}.month td button.hx.on{color:var(--on)}.month td button.hx.on::before{background:var(--gold)}
+.month td button.sm{width:32px;height:36px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.yg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.yg button{aspect-ratio:1;padding:0;border-radius:50%;background:color-mix(in srgb,#3f9d5e var(--a),transparent)}.yg button.fl{color:#fff;font-size:18px}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.month{padding:18px 4px 8px}.month table{width:100%;table-layout:auto;border-spacing:3px}.month th{min-width:0}.month .side{min-width:34px;font-size:15px;padding:2px}.month th.tag{font-size:13px;clip-path:none;border-radius:10px;padding:6px 2px}.month td button.hx{width:100%;min-width:40px;height:34px}
+.month td button.hx,.month td button.hx.on{width:100%;height:42px;clip-path:none;background:none;border:0;padding:0;font-size:36px;line-height:1;color:var(--rose)}.month td button.hx::before{display:none}.month td button.hx.on{color:var(--gold)}
+.month tr.all .side{text-decoration:line-through 3px}.subs .card{margin-inline-start:14px}.subs .card::before{display:none}
+.month tr.all{text-decoration:none}.month tr.all th,.month tr.all td{position:relative}.month tr.all th::after,.month tr.all td::after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:4px;margin-top:-2px;background:var(--ink);z-index:2;pointer-events:none}.month tr.all button.hx{opacity:.45}.month tr.all .side{color:var(--ink)}
+</style></head><body><div class="row" style="max-width:620px;margin:auto;padding:8px 0"><b class="sp" style="font:700 26px 'Reem Kufi',sans-serif;color:var(--gold)">رَواحٌ</b><button data-a="theme" aria-label="تبديل الثيم">🌓</button></div><main id="app">جارٍ التحميل…</main><nav id="nav"></nav><dialog id="dlg"></dialog><div id="toast" hidden></div>
 <script type="module" src="app.js"></script></body></html>

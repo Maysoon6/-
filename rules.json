@@ -1,0 +1,58 @@
+{
+ "rules": {
+  "secrets": {
+   "$room": {
+    ".write": "auth != null && !data.exists()"
+   }
+  },
+  "rooms": {
+   "$room": {
+    "done": {
+     ".write": "auth != null"
+    },
+    "stamp": {
+     ".write": "auth != null"
+    },
+    "session": {
+     ".write": "auth != null"
+    },
+    "status": {
+     ".write": "auth != null"
+    },
+    "call": {
+     ".write": "auth != null"
+    },
+    "msg": {
+     ".write": "auth != null"
+    },
+    "juz": {
+     ".write": "auth != null"
+    },
+    "pages": {
+     ".write": "auth != null && (!root.child('secrets/'+$room).exists() || root.child('rooms/'+$room+'/admins/'+auth.uid).exists())"
+    },
+    "items": {
+     ".write": "auth != null && (!root.child('secrets/'+$room).exists() || root.child('rooms/'+$room+'/admins/'+auth.uid).exists())"
+    },
+    "month": {
+     ".write": "auth != null && (!root.child('secrets/'+$room).exists() || root.child('rooms/'+$room+'/admins/'+auth.uid).exists())"
+    },
+    "locked": {
+     ".write": "auth != null && (!root.child('secrets/'+$room).exists() || root.child('rooms/'+$room+'/admins/'+auth.uid).exists())"
+    },
+    ".read": "auth != null",
+    "admins": {
+     "$u": {
+      ".write": "auth.uid === $u",
+      ".validate": "newData.val() === root.child('secrets/'+$room).val()"
+     }
+    },
+    "members": {
+     "$m": {
+      ".write": "auth != null && (newData.exists() || (!root.child('secrets/'+$room).exists() || root.child('rooms/'+$room+'/admins/'+auth.uid).exists()))"
+     }
+    }
+   }
+  }
+ }
+}
