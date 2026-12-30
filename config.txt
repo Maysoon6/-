@@ -1,0 +1,26 @@
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyChLeSjb_6WOrY0o_pBQc_blX8pJlz31Hc",
+  authDomain: "galasat-be125.firebaseapp.com",
+  databaseURL: "https://galasat-be125-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "galasat-be125",
+  storageBucket: "galasat-be125.firebasestorage.app",
+  messagingSenderId: "494015816833",
+  appId: "1:494015816833:web:2894974432074c47845980",
+  measurementId: "G-Q69MQJB2CJ"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+
+
+
+
