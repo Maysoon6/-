@@ -8,6 +8,9 @@ const day=(d=new Date())=>d.toLocaleDateString('en-CA'),uid=()=>Date.now().toStr
 const rand=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');
 let cfg=get('cfg'),me=ls.me,data={},tab='worship',db,offset=0,start=Date.now(),lastBeep=0,ready=false;
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+const parse=t=>Object.fromEntries([...t.matchAll(/(\w+)["']?\s*:\s*["']([^"']+)["']/g)].map(m=>[m[1],m[2]]));
+let shared=null;try{const r=await fetch('config.txt',{cache:'no-store'});if(r.ok){const f=parse(await r.text());if(f.apiKey&&f.databaseURL)shared=f}}catch{}
+if(shared&&!cfg?.p)cfg=null;
 if(location.hash.startsWith('#join=')){try{cfg=JSON.parse(atob(location.hash.slice(6)));put('cfg',cfg);history.replaceState(0,'',location.pathname)}catch{}}
 const other=()=>me==='a'?'b':'a',nm=u=>esc(data.users?.[u]?.name||(u===me?'أنا':'صديقتي'));
 const R=p=>ref(db,`rooms/${cfg.room}/${p}`),now=()=>Date.now()+offset;
@@ -17,6 +20,7 @@ function push(title){fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify
 function ask(html,ok){const d=$('#dlg');d.innerHTML=`<form method="dialog">${html}<div class="row"><button class="g" value="ok">حفظ</button><button value="no" formnovalidate>إلغاء</button></div></form>`;d.returnValue='';d.onclose=()=>d.returnValue==='ok'&&ok(Object.fromEntries(new FormData(d.firstChild)));d.showModal()}
 
 function setup(){
+ if(!cfg&&shared){app.innerHTML=`<h1>رفيقة الإنجاز</h1><div class="card"><input id="n" placeholder="اسمك"><input id="pw" type="password" placeholder="كلمة سرّنا (8 أحرف أو أكثر)"><div class="row"><button class="g" data-a="enter" data-v="a">أنا صاحبة المساحة</button><button class="g" data-a="enter" data-v="b">أنا المدعوة</button></div></div>`;return}
  if(!cfg){app.innerHTML=`<h1>رفيقة الإنجاز</h1><div class="card">الصقي إعدادات Firebase (الخطوات في ملف الدليل)<textarea id="c" rows="9" dir="ltr"></textarea><button class="g" data-a="cfg">إنشاء مساحتنا</button></div>`;return}
  app.innerHTML=`<h1>من أنتِ؟</h1><div class="card"><input id="n" placeholder="اسمك"><div class="row"><button class="g" data-a="who" data-v="a">أنا صاحبة المساحة</button><button class="g" data-a="who" data-v="b">أنا المدعوة</button></div></div>`}
 
@@ -68,6 +72,9 @@ const links={'واتساب':['https://wa.me/','رقمها مع رمز الدول
 function setCall(){ask(`<h2>تطبيق المكالمة</h2><select name="app">${Object.keys(links).map(k=>`<option>${k}</option>`)}</select><input name="id" required dir="ltr" placeholder="رقم واتساب أو اسم المستخدم"><small>واتساب: رقمها مع رمز الدولة. الباقي: اسم المستخدم. ستفتح المحادثة ومنها زر الاتصال.</small>`,f=>put('callApp',f))}
 
 const A={
+ async enter(v){const pw=$('#pw').value.trim();if(pw.length<8)return toast('كلمة السر 8 أحرف على الأقل');
+  const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw));
+  cfg={fb:shared,room:[...new Uint8Array(h)].slice(0,16).map(x=>x.toString(16).padStart(2,'0')).join(''),p:1};put('cfg',cfg);A.who(v)},
  cfg(){const fb=Object.fromEntries([...$('#c').value.matchAll(/(\w+)["']?\s*:\s*["']([^"']+)["']/g)].map(m=>[m[1],m[2]]));
   if(!fb.apiKey||!fb.databaseURL)return toast('ينقص apiKey أو databaseURL');cfg={fb,room:rand()};put('cfg',cfg);setup()},
  who(v){ls.newName=$('#n').value.trim()||'رفيقتي';me=ls.me=v;app.textContent='جارٍ الاتصال…';boot()},
