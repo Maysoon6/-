@@ -1,0 +1,19 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1d1230">
+<title>رفيقة الإنجاز</title><link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1d1230;--card:#2b1c45;--gold:#e3bd74;--rose:#e79ab0;--ink:#f8f0e6;--dim:#b9a9cc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Tajawal,sans-serif;padding:env(safe-area-inset-top) 14px 90px}
+main{max-width:620px;margin:auto}h1,h2,.big{font-family:'Reem Kufi',sans-serif;color:var(--gold);margin:14px 0 8px}
+.card{background:var(--card);border-radius:20px 20px 6px 6px;border-top:2px solid var(--gold);padding:14px;margin:10px 0}
+button,input,select,textarea{font:inherit;border-radius:12px;border:1px solid #6b548f;background:transparent;color:var(--ink);padding:8px 12px}
+input,select,textarea{width:100%;margin:5px 0;background:var(--bg)}button.g{background:var(--gold);color:#24163a;border:0;font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{flex:1}small{color:var(--dim)}.done{border-color:var(--rose);opacity:.75}
+nav{position:fixed;bottom:0;right:0;left:0;background:#150c25;display:flex;gap:4px;overflow-x:auto;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+nav button{border:0;white-space:nowrap;flex:1}nav .on{color:var(--gold);background:var(--card)}
+.big{font-size:56px;text-align:center}.juz{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--gold);border-radius:18px;width:min(92vw,420px)}
+#toast{position:fixed;top:12px;right:12px;left:12px;background:var(--rose);color:#24163a;padding:12px;border-radius:14px;font-weight:700;text-align:center;z-index:9}
+</style></head><body><main id="app">جارٍ التحميل…</main><nav id="nav"></nav><dialog id="dlg"></dialog><div id="toast" hidden></div>
+<script type="module" src="app.js"></script></body></html>
